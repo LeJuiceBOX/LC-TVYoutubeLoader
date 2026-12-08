@@ -1,0 +1,10 @@
+{
+  "name": "Phrawgs_TV_YouTube_Loader",
+  "version_number": "1.0.0",
+  "website_url": "",
+  "description": "Adds a YouTube channel to the ship's TV. Type yt and a video link in the terminal, and the whole crew watches it in sync. Unofficial.",
+  "dependencies": [
+    "BepInEx-BepInExPack-5.4.2305",
+    "Mortar-Television-0.1.0"
+  ]
+}

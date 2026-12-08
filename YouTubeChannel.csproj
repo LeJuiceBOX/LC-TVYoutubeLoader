@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>TVYoutubeLoader</AssemblyName>
+    <RootNamespace>YouTubeChannel</RootNamespace>
+    <Version>1.0.0</Version>
+    <LangVersion>latest</LangVersion>
+    <DebugType>embedded</DebugType>
+    <!-- Keeps your own folder path, and the username in it, out of the DLL. -->
+    <PathMap>$(MSBuildProjectDirectory)=.</PathMap>
+    <!-- The game libraries come publicized. Unsafe makes the game's runtime skip its access checks on them. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BepInEx.Core" Version="5.4.21" />
+    <PackageReference Include="LethalCompany.GameLibs.Steam" Version="81.0.5-ngd.0" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="assets/screen.png" LogicalName="screen.png" />
+    <EmbeddedResource Include="assets/placeholder.png" LogicalName="placeholder.png" />
+    <EmbeddedResource Include="assets/downloading1.png" LogicalName="downloading1.png" />
+    <EmbeddedResource Include="assets/downloading2.png" LogicalName="downloading2.png" />
+    <EmbeddedResource Include="assets/downloading3.png" LogicalName="downloading3.png" />
+  </ItemGroup>
+
+  <!-- A Release build also makes dist/Phrawgs_TV_YouTube_Loader.zip, to import in r2modman or upload to Thunderstore. -->
+  <Target Name="MakePackage" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <PropertyGroup>
+      <PackageFolder>$(MSBuildProjectDirectory)/dist/Phrawgs_TV_YouTube_Loader</PackageFolder>
+    </PropertyGroup>
+    <ItemGroup>
+      <PackageRootFile Include="package/manifest.json;package/icon.png;package/README.md;package/CHANGELOG.md" />
+      <PackagePluginFile Include="$(TargetPath)" />
+      <PackagePluginFile Include="logo.png" Condition="Exists('$(MSBuildProjectDirectory)/logo.png')" />
+    </ItemGroup>
+    <RemoveDir Directories="$(PackageFolder)" />
+    <Copy SourceFiles="@(PackageRootFile)" DestinationFolder="$(PackageFolder)" />
+    <Copy SourceFiles="@(PackagePluginFile)" DestinationFolder="$(PackageFolder)/plugins" />
+    <ZipDirectory SourceDirectory="$(PackageFolder)" DestinationFile="$(PackageFolder).zip" Overwrite="true" />
+  </Target>
+
+</Project>
