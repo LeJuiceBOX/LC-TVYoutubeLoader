@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>netstandard2.1</TargetFramework>
-    <AssemblyName>TVYoutubeLoader</AssemblyName>
+    <AssemblyName>PhrawgsTVLoader</AssemblyName>
     <RootNamespace>YouTubeChannel</RootNamespace>
     <Version>1.0.0</Version>
     <LangVersion>latest</LangVersion>
@@ -26,10 +26,10 @@
     <EmbeddedResource Include="assets/downloading3.png" LogicalName="downloading3.png" />
   </ItemGroup>
 
-  <!-- A Release build also makes dist/Phrawgs_TV_YouTube_Loader.zip, to import in r2modman or upload to Thunderstore. -->
+  <!-- A Release build also makes dist/Phrawgs_TV_Loader.zip, to import in r2modman or upload to Thunderstore. -->
   <Target Name="MakePackage" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
     <PropertyGroup>
-      <PackageFolder>$(MSBuildProjectDirectory)/dist/Phrawgs_TV_YouTube_Loader</PackageFolder>
+      <PackageFolder>$(MSBuildProjectDirectory)/dist/Phrawgs_TV_Loader</PackageFolder>
     </PropertyGroup>
     <ItemGroup>
       <PackageRootFile Include="package/manifest.json;package/icon.png;package/README.md;package/CHANGELOG.md" />

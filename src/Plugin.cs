@@ -7,11 +7,11 @@ using UnityEngine;
 
 namespace YouTubeChannel
 {
-    [BepInPlugin(Id, "Phrawgs TV YouTube Loader", "1.0.0")]
+    [BepInPlugin(Id, "Phrawgs TV Loader", "1.0.0")]
     [BepInDependency(TelevisionMod.Id)]
     public class Plugin : BaseUnityPlugin
     {
-        public const string Id = "youtubechannel.lethalcompany";
+        public const string Id = "phrawgstvloader.lethalcompany";
 
         internal static ManualLogSource Log;
         internal static ConfigEntry<bool> SwitchOnPlay;
@@ -39,7 +39,7 @@ namespace YouTubeChannel
             holder.hideFlags = HideFlags.HideAndDontSave;
             Downloader downloader = holder.AddComponent<Downloader>();
             // Not in the plugins folder: the Television mod watches that and would add the videos to its own rotation.
-            downloader.Setup(Path.Combine(Paths.CachePath, "YouTubeChannel"));
+            downloader.Setup(Path.Combine(Paths.CachePath, "PhrawgsTVLoader"));
             holder.AddComponent<Channel>().Setup(downloader);
 
             var harmony = new Harmony(Id);

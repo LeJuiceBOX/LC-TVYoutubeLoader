@@ -1,5 +1,5 @@
 {
-  "name": "Phrawgs_TV_YouTube_Loader",
+  "name": "Phrawgs_TV_Loader",
   "version_number": "1.0.0",
   "website_url": "",
   "description": "Adds a YouTube channel to the ship's TV. Type yt and a video link in the terminal, and the whole crew watches it in sync. Unofficial.",

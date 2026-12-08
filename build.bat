@@ -14,5 +14,5 @@ if errorlevel 1 (
     exit /b 1
 )
 echo.
-echo Done. Import this in r2modman or upload it to Thunderstore: %~dp0dist\Phrawgs_TV_YouTube_Loader.zip
+echo Done. Import this in r2modman or upload it to Thunderstore: %~dp0dist\Phrawgs_TV_Loader.zip
 pause

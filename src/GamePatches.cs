@@ -119,7 +119,7 @@ namespace YouTubeChannel
             }
             if (!Channel.Instance.Connected)
             {
-                return "The host doesn't have the Phrawgs TV YouTube Loader mod.";
+                return "The host doesn't have the Phrawgs TV Loader mod.";
             }
 
             string off = tv.tvOn ? "" : "\n\nThe television is off.";
